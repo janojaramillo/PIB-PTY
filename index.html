@@ -153,7 +153,7 @@ section.view.on{display:block;animation:fade .25s ease}
       </svg>
       <h1>Natividad</h1>
       <div class="tag">Noche de Gala · Opereta navideña con A Tutta Voce</div>
-      <div class="meta"><span>Viernes 18 dic 2026</span><span>Puertas 6:30 p. m.</span><span>Show 7:50 p. m.</span></div>
+      <div class="meta"><span>Viernes 18 dic 2026</span><span>Puertas 6:30 p. m.</span><span>Recital 8:00 p. m.</span><span>Conferencia 9:00 p. m.</span></div>
       <div class="count" id="count"></div>
       <div class="small" style="color:#c9cde0" id="countlbl">para abrir puertas</div>
     </div>
@@ -172,7 +172,7 @@ section.view.on{display:block;animation:fade .25s ease}
     <h2>Las tres reglas de la noche</h2>
     <div class="card">
       <ol style="margin:0;padding-left:20px">
-        <li><b>Nadie sirve ni recoge mientras se canta.</b> El buffet cierra a las 7:40 y a las 7:50 las mesas están limpias.</li>
+        <li><b>Nadie sirve ni recoge mientras se canta.</b> El buffet cierra a las 7:45 y a las 7:55 las mesas están limpias. Durante la conferencia de Monseñor, tampoco.</li>
         <li><b>El sonido se prueba con el elenco esa misma tarde,</b> no con un técnico solo.</li>
         <li><b>Un solo programa para todos:</b> maestros de ceremonia, sonido, luces, hotel y elenco trabajan con la misma hora.</li>
       </ol>
@@ -192,7 +192,7 @@ section.view.on{display:block;animation:fade .25s ease}
     </div>
     <div id="simbox" class="card" style="display:none">
       <label class="small">Hora simulada del 18 de diciembre: <b id="simval">18:30</b></label>
-      <input type="range" id="simr" min="660" max="1320" step="5" value="1110" style="width:100%">
+      <input type="range" id="simr" min="660" max="1380" step="5" value="1110" style="width:100%">
       <button class="btn alt" id="simoff">Usar hora real</button>
     </div>
     <div class="tl" id="tl"></div>
@@ -238,7 +238,6 @@ section.view.on{display:block;animation:fade .25s ease}
         <span>Mesas Platea ($35) · medio</span><input type="number" min="0" max="80" id="c35">
         <span>Mesas Galería ($25) · atrás</span><input type="number" min="0" max="80" id="c25">
         <span>Puestos por mesa</span><input type="number" min="6" max="14" id="cseat">
-        <span>Sillas solo show ($10)</span><input type="number" min="0" max="200" step="10" id="cshow">
       </div>
       <table class="rev" id="rev"></table>
       <p class="small" style="margin:6px 0 0">Ingreso bruto si todo se vende; no descuenta la cena (~$13.75 por plato con 10%) ni los demás costos.</p>
@@ -272,29 +271,33 @@ section.view.on{display:block;animation:fade .25s ease}
     <p class="sub">Textos cortos para los maestros de ceremonia. Se leen tal cual o se adaptan.</p>
 
     <div class="card">
-      <h3>Recepción de Monseñor Manuel Ochogavía</h3>
+      <h3>Monseñor Manuel Ochogavía Barahona, O.S.A.</h3><p class="small" style="margin:0 0 6px">Obispo de la Diócesis de Colón y Guna Yala · conferencista principal, 9:00 a 10:00 p. m.</p>
       <ul class="rules">
         <li>Una persona designada lo espera en la entrada desde las 6:25 y lo acompaña a la mesa de honor.</li>
         <li>Puesto reservado y señalizado, con agua y su plato servido en la mesa: no hace fila en el buffet.</li>
-        <li>A las 7:25 se le avisa en voz baja que en cinco minutos le toca. El violín termina la pieza y hace pausa.</li>
+        <li>A las 7:25 se le avisa que en cinco minutos bendice los alimentos, y a las 8:50 que se prepare para la conferencia.</li>
+        <li>Para la conferencia: podio o atril, agua, micrófono probado (preguntarle si prefiere de mano o de solapa) y, si usa presentación, el archivo cargado desde la tarde.</li>
+        <li>A las 9:50, una seña discreta de que quedan diez minutos.</li>
         <li>Micrófono inalámbrico probado y en mano del maestro de ceremonia, para entregárselo.</li>
-        <li>Se le agradece por nombre al inicio del show y al cierre. Si se retira antes, alguien lo acompaña hasta el carro.</li>
+        <li>Se le agradece por nombre al presentarlo y al cierre. Si se retira antes, alguien lo acompaña hasta el carro.</li>
       </ul>
     </div>
 
     <div class="script"><span class="k">6:30 · Mientras entra la gente (en voz baja, solo si hace falta)</span>Bienvenidos a la Gala Natividad. Los acomodadores les ayudarán a encontrar su mesa. Disfruten la música mientras nos acomodamos.</div>
-    <div class="script"><span class="k">6:45 · Apertura del buffet</span>Buenas noches. Con mucho gusto les invitamos a pasar al buffet. Para que todos se sirvan con calma, iremos llamando por número de mesa. Comenzamos con las mesas … a …</div>
-    <div class="script"><span class="k">7:30 · Bendición</span>Hermanos, les pedimos un momento de silencio. Nos acompaña esta noche Monseñor Manuel Ochogavía, a quien invitamos a darnos su bendición.</div>
-    <div class="script"><span class="k">7:40 · Cierre del buffet</span>En unos minutos comenzará la presentación. Les pedimos terminar su cena para que el personal pueda retirar los platos.</div>
-    <div class="script"><span class="k">7:50 · Inicio del show · 1.ª mención de patrocinadores</span>Buenas noches y bienvenidos a la Gala Natividad del Movimiento de Cursillos de Cristiandad. Esta noche es posible gracias a nuestros patrocinadores y benefactores: [nombres]. ¡Muchas gracias! Les pedimos poner sus celulares en silencio. Con ustedes, A Tutta Voce.</div>
-    <div class="script"><span class="k">8:55 · Cierre · 2.ª mención</span>Gracias a A Tutta Voce por esta Natividad. Gracias a Monseñor Manuel Ochogavía, a nuestros patrocinadores [nombres] y a cada uno de ustedes. Lo recaudado esta noche ayuda a levantar el Centro de Damasco. ¡De Colores!</div>
+    <div class="script"><span class="k">7:00 · Apertura del buffet</span>Buenas noches. Con mucho gusto les invitamos a pasar al buffet. Para que todos se sirvan con calma, iremos llamando por número de mesa. Comenzamos con las mesas … a …</div>
+    <div class="script"><span class="k">7:30 · Bendición</span>Hermanos, les pedimos un momento de silencio. Nos acompaña esta noche Su Excelencia Reverendísima Monseñor Manuel Ochogavía Barahona, obispo de Colón y Guna Yala, a quien invitamos a bendecir los alimentos y esta noche.</div>
+    <div class="script"><span class="k">7:45 · Cierre del buffet</span>En unos minutos comenzará la presentación. Les pedimos terminar su cena para que el personal pueda retirar los platos.</div>
+    <div class="script"><span class="k">7:55 · Inicio del recital · 1.ª mención de patrocinadores</span>Buenas noches y bienvenidos a la Gala Natividad del Movimiento de Cursillos de Cristiandad. Esta noche es posible gracias a nuestros patrocinadores y benefactores: [nombres]. ¡Muchas gracias! Les pedimos poner sus celulares en silencio. Con ustedes, A Tutta Voce.</div>
+    <div class="script"><span class="k">8:58 · Presentación del conferencista</span>Demos un fuerte aplauso a A Tutta Voce. Ahora tenemos el honor de recibir a nuestro conferencista principal: Su Excelencia Reverendísima Monseñor Manuel Ochogavía Barahona, de la Orden de San Agustín, obispo de la Diócesis de Colón y Guna Yala. [semblanza breve]. Monseñor, bienvenido.</div>
+    <div class="script"><span class="k">10:00 · Cierre · 2.ª mención · «De Colores»</span>Gracias, Monseñor, por sus palabras. Gracias a A Tutta Voce, a nuestros patrocinadores y benefactores [nombres] y a cada uno de ustedes. Lo recaudado esta noche es para las actividades del Movimiento de Cursillos de Cristiandad. Los invitamos a ponernos de pie y cantar juntos «De Colores».</div>
 
     <div class="card">
       <h3>Cintillos en pantalla</h3>
       <ul class="rules">
-        <li><b>De 6:30 a 7:45:</b> carátula de la gala y patrocinadores rotando, unos 8 segundos cada uno.</li>
-        <li><b>Durante el show:</b> solo el título de cada pieza y, en las arias en italiano o latín, una línea con lo que dicen. Los patrocinadores no van durante el show, porque distraen del escenario.</li>
-        <li><b>Al cierre:</b> todos los patrocinadores juntos en una sola lámina de agradecimiento.</li>
+        <li><b>De 6:30 a 7:55:</b> carátula de la gala y patrocinadores rotando, unos 8 segundos cada uno.</li>
+        <li><b>Durante el recital:</b> solo el título de cada pieza y, en las arias en italiano o latín, una línea con lo que dicen. Los patrocinadores no van durante el show, porque distraen del escenario.</li>
+        <li><b>Durante la conferencia:</b> el nombre y el cargo de Monseñor, o su presentación si trae una.</li>
+        <li><b>Al cierre (10:00):</b> todos los patrocinadores juntos en una sola lámina de agradecimiento y la letra de «De Colores».</li>
         <li>Revisa la ortografía de cada nombre con el propio patrocinador.</li>
       </ul>
     </div>
@@ -356,23 +359,27 @@ const P=[
  {t:"12:00",e:"14:00",title:"Montaje del salón",d:"Mesas según el plano, numeración, mantelería, decoración navideña, tarima y fondo del escenario. Señalizar la mesa de honor.",who:"Hotel + equipo de montaje",crit:0},
  {t:"14:00",e:"16:00",title:"Sonido, pantalla e iluminación",d:"Consola al fondo y al centro, parlantes delante de la tarima, proyector y pantalla, luces del escenario y control de luces del salón.",who:"Sonidista · técnico de pantalla",crit:1},
  {t:"16:00",e:"16:30",title:"Llegada del elenco A Tutta Voce",d:"Recibir, mostrar camerino y baño, agua a temperatura ambiente. Teclado con pedal, atril y banco en la tarima.",who:"Encargado del elenco",crit:1},
- {t:"16:30",e:"17:30",title:"Prueba de sonido con el elenco",d:"Cada voz, el teclado, el violín y el micrófono de Monseñor. Marcar en la consola los niveles del show. Probar la pantalla con las luces del salón encendidas y apagadas.",who:"Sonidista + elenco + violinista",crit:1},
+ {t:"16:30",e:"17:30",title:"Prueba de sonido con el elenco",d:"Cada voz, el teclado, el violín y el micrófono de Monseñor. Marcar en la consola los niveles del recital y de la conferencia. Probar la pantalla con las luces del salón encendidas y apagadas.",who:"Sonidista + elenco + violinista",crit:1},
  {t:"17:45",e:"18:00",title:"Reunión del equipo",d:"Repasar este programa, las señales entre sonido, luces y maestros de ceremonia, el llamado al buffet y el plan B. Cada uno confirma su rol.",who:"Coordinador general",crit:1},
  {t:"18:00",e:"18:30",title:"Puestos listos",d:"Recepción con listas por mesa, acomodadores por zona (palco, platea, galería), buffet montado, caja de vino con cambio y Yappy visible. Violinista afinado.",who:"Todos",crit:0},
- {ph:"Recepción y cena"},
- {t:"18:30",e:"19:50",title:"Puertas abiertas · violín",d:"El violín toca clásicos y villancicos tranquilos, con micrófono suave. Los acomodadores llevan a cada persona a su mesa. Pantalla con la carátula y los patrocinadores rotando.",who:"Recepción · acomodadores · violinista",crit:0},
- {t:"18:30",e:"18:45",title:"Llegada de Monseñor",d:"La persona designada lo recibe en la entrada y lo acompaña a la mesa de honor. Su plato se le sirve en la mesa.",who:"Anfitrión de Monseñor",crit:1},
- {t:"18:45",e:"19:35",title:"Buffet por bloques de mesas",d:"Se llama por número de mesa, de adelante hacia atrás. Un mesero sirve la proteína en cada fila para controlar la porción y que alcance para todos.",who:"Maestro de ceremonia · jefe de buffet",crit:1},
- {t:"19:25",e:"19:30",title:"Aviso a Monseñor",d:"Avisarle en voz baja. El violín termina su pieza y hace pausa. Micrófono inalámbrico listo.",who:"Anfitrión de Monseñor · violinista",crit:0},
- {t:"19:30",e:"19:35",title:"Bendición de Monseñor Manuel Ochogavía",d:"El maestro de ceremonia pide silencio y lo presenta. Tres a cinco minutos. Después el violín retoma.",who:"Maestro de ceremonia",crit:1},
- {t:"19:40",e:"19:50",title:"Cierre del buffet y retiro de platos",d:"El buffet se cierra. Los meseros retiran platos y cubiertos y terminan antes de las 7:50. Se detiene la venta de vino.",who:"Jefe de meseros · caja de vino",crit:1},
- {t:"19:45",e:"19:50",title:"Entrada del público de solo show",d:"Entran por su puerta a las sillas del fondo, sin cruzar entre las mesas. El elenco se coloca detrás del escenario.",who:"Acomodadores del fondo",crit:0},
- {ph:"Natividad"},
- {t:"19:50",e:"19:58",title:"Se apagan las luces · bienvenida",d:"Luces del salón abajo y escenario iluminado. El maestro de ceremonia da la bienvenida, pide silenciar los celulares y hace la primera mención de los patrocinadores.",who:"Maestro de ceremonia · luces",crit:1},
- {t:"19:58",e:"20:55",title:"Natividad · A Tutta Voce",d:"Meseros quietos, no se sirve ni se recoge nada. Las puertas se abren solo entre piezas. En la pantalla, el título de cada pieza.",who:"Elenco · sonido · luces · puertas",crit:1},
- {t:"20:55",e:"21:00",title:"Cierre · segunda mención",d:"Aplausos al elenco, agradecimiento a Monseñor y segunda mención de los patrocinadores en una sola lámina. ¡De Colores!",who:"Maestro de ceremonia",crit:0},
+ {ph:"Recepción · 6:30 a 8:00 · cena 7:00 a 7:45"},
+ {t:"18:30",e:"19:55",title:"Recepción · violín",d:"El violín toca clásicos y villancicos tranquilos, con micrófono suave. Los acomodadores llevan a cada persona a su mesa. Pantalla con la carátula y los patrocinadores rotando.",who:"Recepción · acomodadores · violinista",crit:0},
+ {t:"18:30",e:"18:50",title:"Llegada de Monseñor",d:"La persona designada lo recibe en la entrada y lo acompaña a la mesa de honor. Su plato se le sirve en la mesa.",who:"Anfitrión de Monseñor",crit:1},
+ {t:"19:00",e:"19:40",title:"Cena · buffet por bloques de mesas",d:"Se llama por número de mesa, de adelante hacia atrás. Un mesero sirve la proteína en cada fila para controlar la porción y que alcance para todos.",who:"Maestro de ceremonia · jefe de buffet",crit:1},
+ {t:"19:25",e:"19:30",title:"Aviso a Monseñor",d:"Avisarle en voz baja. El violín termina su pieza y hace pausa. Micrófono inalámbrico listo en manos del maestro de ceremonia.",who:"Anfitrión de Monseñor · violinista",crit:0},
+ {t:"19:30",e:"19:35",title:"Bendición de Monseñor",d:"Con la mayoría ya sentada y comiendo, el maestro de ceremonia pide silencio e invita a Monseñor a bendecir los alimentos y la noche. Un par de minutos; después el violín retoma.",who:"Maestro de ceremonia · anfitrión de Monseñor",crit:1},
+ {t:"19:45",e:"19:55",title:"Cierre del buffet y retiro de platos",d:"El buffet se cierra a las 7:45. Los meseros retiran platos y cubiertos y terminan antes de las 7:55. Se detiene la venta de vino.",who:"Jefe de meseros · caja de vino",crit:1},
+ {t:"19:50",e:"19:55",title:"Elenco en posición",d:"A Tutta Voce listo detrás del escenario y el teclado afinado. Los acomodadores cierran las puertas laterales y se quedan junto a ellas.",who:"Encargado del elenco · acomodadores",crit:0},
+ {ph:"Recital lírico · 8:00 a 9:00"},
+ {t:"19:55",e:"20:00",title:"Se apagan las luces · bienvenida",d:"Luces del salón abajo y escenario iluminado. El maestro de ceremonia da la bienvenida, pide silenciar los celulares y hace la primera mención de los patrocinadores.",who:"Maestro de ceremonia · luces",crit:1},
+ {t:"20:00",e:"20:58",title:"Recital lírico «Natividad» · A Tutta Voce",d:"Meseros quietos, no se sirve ni se recoge nada. Las puertas se abren solo entre piezas. En la pantalla, el título de cada pieza.",who:"Elenco · sonido · luces · puertas",crit:1},
+ {t:"20:50",e:"20:55",title:"Preparar la conferencia",d:"Avisar a Monseñor en voz baja. Podio o atril a un lado de la tarima, agua a temperatura ambiente y micrófono probado. Si usa presentación, el archivo listo en la laptop.",who:"Anfitrión de Monseñor · sonido · pantalla",crit:1},
+ {ph:"Conferencia · 9:00 a 10:00"},
+ {t:"20:58",e:"21:02",title:"Aplausos al elenco · presentación del conferencista",d:"El maestro de ceremonia agradece a A Tutta Voce y presenta a Monseñor con una semblanza corta. Luz de la sala a media intensidad y luz sobre el podio.",who:"Maestro de ceremonia · luces",crit:1},
+ {t:"21:02",e:"22:00",title:"Conferencia de S.E.R. Mons. Manuel Ochogavía Barahona, O.S.A.",d:"Obispo de la Diócesis de Colón y Guna Yala. Silencio en el salón, no se sirve ni se recoge. Alguien le indica discretamente a las 9:50 que quedan diez minutos.",who:"Anfitrión de Monseñor · sonido",crit:1},
+ {t:"22:00",e:"22:08",title:"Cierre · «De Colores»",d:"Agradecimiento a Monseñor, segunda mención de los patrocinadores en una sola lámina y la canción «De Colores» con todo el salón.",who:"Maestro de ceremonia · sonido",crit:1},
  {ph:"Después"},
- {t:"21:00",e:"22:00",title:"Salida, pagos y caja",d:"Despedir en la puerta. Pagar al elenco, al violinista y al sonido. Contar la caja de vino entre dos personas y anotar el total. Revisar objetos olvidados.",who:"Tesorero · coordinador general",crit:1}
+ {t:"22:08",e:"22:30",title:"Salida, pagos y caja",d:"Despedir en la puerta. Acompañar a Monseñor hasta el carro. Pagar al elenco, al violinista y al sonido. Contar la caja de vino entre dos personas y anotar el total. Revisar objetos olvidados.",who:"Tesorero · coordinador general",crit:1}
 ];
 const toMin=s=>{const[a,b]=s.split(":").map(Number);return a*60+b};
 const fmt=m=>{let h=Math.floor(m/60),mm=m%60;const ap=h>=12?"p. m.":"a. m.";h=h%12||12;return h+":"+String(mm).padStart(2,"0")+" "+ap};
@@ -380,7 +387,7 @@ const fmt=m=>{let h=Math.floor(m/60),mm=m%60;const ap=h>=12?"p. m.":"a. m.";h=h%
 /* ---------------- data: checklist ---------------- */
 const C=[
  {id:"pre",t:"Antes del día (hasta el 17 de diciembre)",items:[
-  ["h1",1,"Confirmar por escrito con el hotel: salón, hora de montaje, buffet y hora de cierre a las 7:40","Que el hotel sepa que nadie sirve durante el show."],
+  ["h1",1,"Confirmar por escrito con el hotel: salón, hora de montaje, buffet de 7:00 a 7:45 y salón hasta las 10:30","Que el hotel sepa que nadie sirve durante el recital ni la conferencia."],
   ["h2",1,"Entregar al hotel el conteo final de comensales","Normalmente 72 horas antes. Es lo que se paga."],
   ["h3",1,"Pedir dos buffets servidos por los dos lados y un mesero que sirva la proteína","Cuatro filas en vez de dos. Controla la porción y el costo."],
   ["h4",0,"Acordar con el hotel la venta de vino y el descorche","Precio por botella, quién cobra, cuántas copas por mesa."],
@@ -389,10 +396,10 @@ const C=[
   ["a1",1,"Confirmar con A Tutta Voce la hora de salida de Panamá y el transporte","Que no lleguen justos a la prueba de sonido."],
   ["a2",1,"Pedir al elenco su lista técnica","Micrófonos, monitores, teclado con pedal, atriles, sillas."],
   ["a3",1,"Confirmar el teclado: pedal de sostenido, base, banco y amplificación","No habrá piano de cola."],
-  ["a4",0,"Repertorio del violinista para 80 minutos, con pausas","Clásicos y villancicos tranquilos. Una pausa a las 7:30 para la bendición."],
+  ["a4",0,"Repertorio del violinista de 6:30 a 7:55, con pausas","Clásicos y villancicos tranquilos. Una pausa a las 7:30 para la bendición."],
   ["a5",0,"Micrófono o amplificación suave para el violín","Un violín solo se pierde con cientos de personas comiendo."],
-  ["m1",1,"Invitación formal a Monseñor Manuel Ochogavía y confirmación de su llegada","Hora, acompañante y cuánto tiempo tiene para la bendición."],
-  ["m2",1,"Enviarle el programa a Monseñor","Para que sepa que su momento es a las 7:30."],
+  ["m1",1,"Confirmar con Monseñor Ochogavía su llegada, acompañante, tema y duración de la conferencia","De 9:00 a 10:00. Preguntarle si usa presentación y qué micrófono prefiere."],
+  ["m2",1,"Enviarle el programa a Monseñor y pedirle una semblanza corta","Bendición a las 7:30 y conferencia a las 9:00. La semblanza la lee el maestro de ceremonia."],
   ["m3",0,"Designar quién recibe a Monseñor y lo acompaña toda la noche",""],
   ["s1",1,"Contrato de sonido con hora de montaje y prueba con el elenco",""],
   ["s2",0,"Micrófonos inalámbricos de repuesto y baterías nuevas",""],
@@ -411,7 +418,6 @@ const C=[
   ["x1",1,"Mesas según el plano y numeradas; mesa de honor al frente y al centro",""],
   ["x2",1,"Pasillo central de 1.6 m y puertas laterales despejadas",""],
   ["x3",0,"Buffets al fondo, a los lados, servidos por los dos lados",""],
-  ["x4",0,"Sillas de solo show al fondo, con entrada propia",""],
   ["x5",0,"Tarima, fondo, decoración navideña y teclado en su sitio",""],
   ["x6",1,"Consola de sonido al fondo y al centro, con vista al escenario",""],
   ["x7",0,"Pantalla elevada y visible desde la Galería y el fondo",""],
@@ -419,20 +425,20 @@ const C=[
   ["x9",0,"Mesa de recepción con listas, plumas y buena luz",""],
   ["y1",1,"Prueba de sonido con todo el elenco, el violín y el micrófono de Monseñor","De 4:30 a 5:30."],
   ["y2",1,"Prueba de pantalla con las luces del salón encendidas y apagadas",""],
-  ["y3",0,"Prueba de la escena de luces del show",""],
+  ["y3",0,"Prueba de las escenas de luces: recital y conferencia",""],
   ["y4",1,"Reunión del equipo a las 5:45","Programa, señales, buffet y plan B."]
  ]},
  {id:"noche",t:"Durante la noche",items:[
   ["n1",0,"6:30 · Puertas abiertas, violín sonando, pantalla con carátula y patrocinadores",""],
   ["n2",1,"6:30 · Anfitrión en la puerta para recibir a Monseñor",""],
-  ["n3",1,"6:45 · Buffet abierto por bloques de mesas",""],
-  ["n4",0,"7:25 · Aviso a Monseñor; el violín termina la pieza",""],
-  ["n5",1,"7:30 · Bendición de Monseñor",""],
-  ["n6",1,"7:40 · Buffet cerrado; retiro de platos; venta de vino detenida",""],
-  ["n7",0,"7:45 · Entra el público de solo show; el elenco en posición",""],
-  ["n8",1,"7:50 · Luces abajo, bienvenida, celulares en silencio, primera mención",""],
-  ["n9",1,"Durante el show: meseros quietos y puertas cerradas durante cada pieza",""],
-  ["n10",0,"8:55 · Cierre, agradecimiento a Monseñor y segunda mención",""]
+  ["n3",1,"7:00 · Buffet por bloques de mesas; 7:30 bendición de Monseñor",""],
+  ["n4",0,"8:50 · Podio, agua y micrófono listos para la conferencia",""],
+  ["n5",1,"9:00 · Conferencia de Monseñor; salón en silencio",""],
+  ["n6",1,"7:45 · Buffet cerrado; retiro de platos; venta de vino detenida",""],
+  ["n7",0,"7:50 · Elenco en posición; puertas laterales cerradas",""],
+  ["n8",1,"7:55 · Luces abajo, bienvenida, celulares en silencio, primera mención",""],
+  ["n9",1,"Durante el recital y la conferencia: meseros quietos y puertas cerradas",""],
+  ["n10",0,"10:00 · Agradecimiento, segunda mención y «De Colores»",""]
  ]},
  {id:"post",t:"Cierre",items:[
   ["z1",1,"Pagos al elenco, al violinista y al sonido, con recibo firmado",""],
@@ -448,9 +454,9 @@ const PB=[
  ["Se va la luz","Confirmar con el hotel si hay planta y cuánto tarda en entrar.","El maestro de ceremonia pide calma desde el frente, sin micrófono.","Linternas en recepción, buffet y camerino.","Si tarda, el elenco puede cantar sin amplificación: son voces líricas."],
  ["Falla el sonido","Micrófono de repuesto ya conectado y probado.","Si falla la consola, el elenco canta sin micrófono con el teclado amplificado aparte.","El sonidista no abandona la consola durante el show."],
  ["Falla el teclado","Pedir al elenco un segundo teclado o una pista de respaldo.","El violinista puede acompañar algunas piezas si las ensayaron."],
- ["El buffet va lento","Abrir un tercer punto de servicio o servir el plato fuerte en las mesas de atrás.","Correr la bendición, nunca el show: a las 7:50 las mesas tienen que estar limpias."],
+ ["El buffet va lento","Abrir un tercer punto de servicio o servir el plato fuerte en las mesas de atrás.","El recital empieza a las 8:00 con las mesas limpias; si hace falta, se cierra el buffet antes."],
  ["Se acaba la comida","Avisar de inmediato al jefe del hotel; tener acordado un plato de reserva.","No anunciarlo por micrófono."],
- ["Monseñor llega tarde o no puede venir","Un sacerdote o un cursillista designado bendice los alimentos a las 7:30.","Si llega durante el show, se le recibe en silencio y se le agradece al cierre."],
+ ["Monseñor llega tarde o no puede venir","Un sacerdote o un cursillista designado bendice los alimentos a las 7:30.","Si llega durante el recital, se le recibe en silencio y la conferencia sigue a las 9:00.","Si no puede venir, el coordinador decide antes de las 8:00 qué cubre de 9:00 a 10:00: un testimonio de cursillistas, una reflexión de un sacerdote o unas piezas más del elenco, si están de acuerdo."],
  ["Un cantante se enferma o el elenco se retrasa","Pedir al director del elenco que reorganice el repertorio.","El violín puede alargar su bloque mientras tanto."],
  ["Emergencia médica en el salón","Hay médicos en la sala: se designa uno de antemano.","Despejar el área, avisar al hotel y tener el número de emergencias a mano.","El show se detiene solo si hace falta."],
  ["Ruido o conversaciones durante el show","Entre piezas, el maestro de ceremonia pide silencio con amabilidad.","Los acomodadores se paran cerca de las mesas ruidosas."],
@@ -550,7 +556,7 @@ function renderKPI(){
 }
 
 /* ---------------- map ---------------- */
-const CF=["c50","c35","c25","cseat","cshow"];
+const CF=["c50","c35","c25","cseat"];
 CF.forEach(k=>{const el=$("#"+k);el.value=S.cfg[k];el.oninput=()=>{let v=parseInt(el.value,10);if(isNaN(v))return;S.cfg[k]=Math.max(0,v);save();upd();};});
 /* ---- Salón Peninsular, Gran Hotel Azuero: plano a escala (1 m = 10 unidades) ---- */
 const ROOM={W:30.5,D:19.25,CX:15.25};
@@ -595,17 +601,16 @@ function renderMap(){
   $("#capwarn").innerHTML= over>0
     ? `<b style="color:var(--crit)">Pediste ${want} mesas y en este plano caben ${RANK.length}.</b> Quedan fuera ${over}.`
     : `<b>${want} mesas · ${want*seat} personas.</b> Palco ${+S.cfg.c50}, Platea ${+S.cfg.c35}, Galería ${+S.cfg.c25}. Las zonas van de adelante hacia atrás y del centro a los lados, siempre la mitad a cada lado del pasillo. La mesa de honor es la del centro, al frente del pasillo.`;
-  const sh=+S.cfg.cshow; const z=[["Palco",+S.cfg.c50,50],["Platea",+S.cfg.c35,35],["Galería",+S.cfg.c25,25]];
+  const z=[["Palco",+S.cfg.c50,50],["Platea",+S.cfg.c35,35],["Galería",+S.cfg.c25,25]];
   let rh=`<tr><th>Zona</th><th>Mesas</th><th>Puestos</th><th>Ingreso</th></tr>`; let tp=0,ti=0,tm=0;
   z.forEach(([nm,m,p])=>{const ps=m*seat;tp+=ps;tm+=m;ti+=ps*p;rh+=`<tr><td>${nm} ($${p})</td><td>${m}</td><td>${ps}</td><td>$${(ps*p).toLocaleString("es-PA")}</td></tr>`;});
-  rh+=`<tr><td>Solo show ($10)</td><td>—</td><td>${sh}</td><td>$${(sh*10).toLocaleString("es-PA")}</td></tr>`;
-  rh+=`<tr><td>Total</td><td>${tm}</td><td>${tp+sh}</td><td>$${(ti+sh*10).toLocaleString("es-PA")}</td></tr>`;
+  rh+=`<tr><td>Total</td><td>${tm}</td><td>${tp}</td><td>$${ti.toLocaleString("es-PA")}</td></tr>`;
   $("#rev").innerHTML=rh;
-  const tot=L.length, per=Math.max(6,Math.ceil(tot/6)), gap=8; let cl="", start=toMin("18:45"), b=0;
+  const tot=L.length, per=Math.max(6,Math.ceil(tot/6)), gap=7; let cl="", start=toMin("19:00"), b=0;
   cl+=`<li><b>${fmt(start-3)}</b> · Mesa de honor: se le sirve en la mesa.</li>`;
   for(let i=1;i<=tot;i+=per){const j=Math.min(tot,i+per-1);cl+=`<li><b>${fmt(start+b*gap)}</b> · Mesas ${i} a ${j}</li>`;b++;}
   const last=start+(b-1)*gap;
-  cl+=`<li class="small">Último llamado a las ${fmt(last)}: ${last>toMin("19:25")?'<b style="color:var(--crit)">va muy justo para cerrar a las 7:40.</b>':"queda margen para cerrar a las 7:40."} Con más de 450 personas, usa tres buffets servidos por los dos lados.</li>`;
+  cl+=`<li class="small">Último llamado a las ${fmt(last)}: ${last>toMin("19:35")?'<b style="color:var(--crit)">va muy justo para cerrar a las 7:45.</b>':"queda margen para cerrar a las 7:45."} Con más de 450 personas, usa tres buffets servidos por los dos lados.</li>`;
   $("#calls").innerHTML=cl;
 }
 function tableSVG(x,y,label,col,st,r,rc){
