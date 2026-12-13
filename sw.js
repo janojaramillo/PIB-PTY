@@ -1,5 +1,5 @@
 /* La Libreta del Estado · Service Worker */
-const CACHE='libreta-estado-v1-2026-12-13';
+const CACHE='libreta-estado-v2-2026-12-13';
 const CORE=['./','./index.html'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});

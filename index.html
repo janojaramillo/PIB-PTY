@@ -238,6 +238,7 @@ body.inapp .theme{display:grid}
 
   <div class="c-cta">
     <button class="btn p" data-go="signos">Ver signos vitales →</button>
+    <button class="btn g" data-go="crece">PIB vs Estado</button>
     <button class="btn g" data-go="simula">Simulador</button>
   </div>
   <div class="byline">Dr. Jano Jaramillo — Médico Pediatra y Neonatólogo · Posgrado en Trastornos del Aprendizaje<br>Herramienta divulgativa. Cifras con fuente en la pestaña «Fuentes».</div>
@@ -257,6 +258,35 @@ body.inapp .theme{display:grid}
   <div class="card"><h4>Lectura clínica</h4>
   <p>El paciente no está en paro, pero vive con un <b>ahorro corriente negativo</b>: lo que entra de forma recurrente no alcanza para pagar el funcionamiento ni los intereses. El faltante se cubre con préstamos nuevos. El déficit total viene bajando; el saldo de la deuda, no.</p>
   <p class="note">«Ahorro corriente» = ingresos corrientes (impuestos, tasas, aportes del Canal, dividendos) menos gastos corrientes (planilla, bienes y servicios, transferencias, intereses). Cuando es negativo, se pide prestado para el gasto de todos los días.</p></div>
+</div></section>
+
+<!-- ============ CRECIMIENTO vs ESTADO ============ -->
+<section class="view" data-v="crece"><div class="wrap">
+  <div class="vh"><small>Dos curvas que se separan</small><h2>La economía crece, el Estado se empobrece</h2>
+  <p>De 2005 a 2025 la economía real se triplicó. La deuda se multiplicó casi seis veces, y el punto de quiebre no fue 2010 sino 2013–2014: hasta ahí la deuda caía en proporción al PIB.</p></div>
+  <div class="kpis">
+    <div class="kpi"><div class="k">PIB real 2005 → 2025</div><div class="v" style="color:var(--ok)">×3.0</div><div class="s">índice desde tasas del INEC</div></div>
+    <div class="kpi"><div class="k">Deuda 2005 → oct 2026</div><div class="v" style="color:var(--bad)">×6.2</div><div class="s">≈10,200 → 62,758 M</div></div>
+    <div class="kpi"><div class="k">Desde 2013: PIB real</div><div class="v" style="color:var(--ok)">×1.6</div><div class="s">2013 → 2025</div></div>
+    <div class="kpi"><div class="k">Desde 2013: deuda</div><div class="v" style="color:var(--bad)">×3.9</div><div class="s">16,200 → 62,758 M</div></div>
+  </div>
+  <div class="card"><h4>Crecimiento del PIB real, % anual, 2005–2026</h4>
+    <svg id="chGrowth" class="chart" viewBox="0 0 340 230"></svg>
+    <p class="note">2005–2012: serie del FMI/INEC base 2007<span class="src" data-s="25">[25]</span>; 2013–2025: INEC<span class="src" data-s="26">[26]</span>; 2026: primer semestre<span class="src" data-s="22">[22]</span>. El promedio 2005–2013 fue cercano a 8 %; el de 2014–2019, 4.7 %.</p></div>
+  <div class="card"><h4>Economía real contra deuda</h4>
+    <svg id="chCombo" class="chart" viewBox="0 0 340 250"></svg>
+    <div class="legend"><span><i style="background:var(--ok)"></i>PIB real (índice 2004 = 100)</span><span><i style="background:var(--bad)"></i>Deuda (miles de M US$)</span><span><i style="background:var(--bad);opacity:.4"></i>Deuda estimada</span></div>
+    <p class="note">Deuda 2014–2024: MEF, Estrategia de Gestión de Deuda 2025-2029<span class="src" data-s="27">[27]</span>; 2025–2026: MEF<span class="src" data-s="23">[23]</span><span class="src" data-s="1">[1]</span>. 2005–2013 (barras claras): estimación propia = deuda/PIB del FMI × PIB nominal<span class="src" data-s="25">[25]</span>, solo para mostrar el orden de magnitud.</p></div>
+  <div class="card"><h4>Deuda y recaudación, % del PIB</h4>
+    <svg id="chRatio" class="chart" viewBox="0 0 340 230"></svg>
+    <div class="legend"><span><i style="background:var(--bad)"></i>Deuda / PIB</span><span><i style="background:var(--gold)"></i>Recaudación / PIB (OCDE)</span></div>
+    <p class="note">Deuda/PIB 2005–2013: FMI<span class="src" data-s="25">[25]</span>; 2014–2024: MEF, deuda bruta del SPNF<span class="src" data-s="27">[27]</span>; 2026: proyección MEF<span class="src" data-s="3">[3]</span>. Recaudación: OCDE (solo años publicados)<span class="src" data-s="13">[13]</span>.</p></div>
+  <div class="vh" style="padding-top:6px"><small>Cuatro etapas</small><h2 style="font-size:24px">Cómo se separaron las curvas</h2></div>
+  <div class="vital ok"><div class="ic">🚀</div><div><div class="t">2005–2013 · Auge con disciplina</div><div class="d">El PIB crece cerca de 8 % al año (Canal ampliado, construcción, logística). La deuda casi no sube en dólares y cae de 62 % a 36 % del PIB. La recaudación llega a su máximo: 16.3 % en 2013.</div></div><div class="n">36 %<small>deuda/PIB 2013</small></div></div>
+  <div class="vital amb"><div class="ic">📉</div><div><div class="t">2014–2019 · El quiebre silencioso</div><div class="d">El crecimiento baja a 3–5 %. La recaudación empieza a caer y la deuda pasa de 18,200 a 31,000 M: los gastos ya no se ajustan a los ingresos.</div></div><div class="n">+70 %<small>deuda en 5 años</small></div></div>
+  <div class="vital"><div class="ic">🦠</div><div><div class="t">2020–2021 · Pandemia</div><div class="d">El PIB cae 17.7 % y la deuda salta a 65 % del PIB. Endeudarse en la emergencia era justificable; lo grave es que no se desmontó después.</div></div><div class="n">65 %<small>deuda/PIB 2020</small></div></div>
+  <div class="vital"><div class="ic">💸</div><div><div class="t">2022–2026 · Crecer sin ahorrar</div><div class="d">La economía rebota (10.8 % en 2022, 7.3 % en 2023, 4.4 % en 2025), pero la recaudación toca su mínimo (11.3 %), el ahorro corriente sigue negativo y la deuda sube de 44,300 a 62,758 M.</div></div><div class="n">62,758 M<small>oct 2026</small></div></div>
+  <div class="card"><h4>Lectura</h4><p>El problema no es que Panamá haya dejado de crecer: es que dejó de convertir el crecimiento en ingreso público. Entre 2013 y 2025 la economía real creció 60 %; la deuda, casi cuatro veces.</p></div>
 </div></section>
 
 <!-- ============ INGRESOS ============ -->
@@ -435,6 +465,7 @@ body.inapp .theme{display:grid}
 <nav class="bn" id="nav">
   <button data-go="cover" class="on"><span class="e">📒</span>Portada</button>
   <button data-go="signos"><span class="e">🩺</span>Signos</button>
+  <button data-go="crece"><span class="e">📈</span>PIB vs Estado</button>
   <button data-go="ingresos"><span class="e">💵</span>Ingresos</button>
   <button data-go="deuda"><span class="e">⚓</span>Deuda</button>
   <button data-go="gasto"><span class="e">🧾</span>Gasto</button>
@@ -475,6 +506,9 @@ const SRC=[
  ["21","Infobae — Inicio de 2026: gasto corriente de la CSS +25.1 %","https://www.infobae.com/panama/2026/04/21/deficit-fiscal-en-panama-alcanza-1110-millones-en-los-primeros-meses-de-2026/"],
  ["22","teleSUR (MEF/Contraloría) — Deuda externa/interna; 9,183 M en 2004; PIB +5.5 % I sem 2026","https://www.telesurtv.net/crecimiento-deuda-panama-record-alarmas/"],
  ["23","La Estrella de Panamá — Deuda 2024: 53,737 M; 2025: 59,349 M","https://www.laestrella.com.pa/panama/nacional/deuda-publica-marca-el-debate-del-presupuesto-del-mef-chapman-defiende-disciplina-fiscal-subsidios-viaticos-y-cepanim-MC26063069"],
+ ["25","Wikipedia, Economy of Panama (tabla anual con datos del FMI): crecimiento 2005–2012 y deuda/PIB 2005–2013","https://en.wikipedia.org/wiki/Economy_of_Panama"],
+ ["26","INEC — Avance de cifras del PIB anual y trimestral 2025 (crecimiento 4.4 %)","https://www.inec.gob.pa/archivos/P0705547520260317082817Avance%20de%20Cifras%20del%20Producto%20Interno%20Bruto%20Anual%20y%20trimestral%202025.pdf"],
+ ["27","MEF — Estrategia de Gestión de la Deuda a Mediano Plazo 2025-2029 (deuda SPNF 2014–2024)","https://fpublico.mef.gob.pa/es/Documents/MTDS%202025-2029.pdf"],
  ["24","EFE — Fitch retiró el grado de inversión por el cierre de la mina (≈5 % del PIB) y el deterioro fiscal","https://laconexionusa.com/el-gobierno-de-panama-propone-un-presupuesto-para-2027-un-06-mayor-que-el-actual/"]
 ];
 
@@ -592,7 +626,63 @@ function vbars(svg,rows,opt={}){
   });
   svg.setAttribute('viewBox',`0 0 340 ${H}`);
 }
+
+
+/* ===== crecimiento vs Estado ===== */
+const YRS=[];for(let y=2005;y<=2026;y++)YRS.push(y);
+const GROW=[7.2,8.5,12.1,9.9,1.2,5.8,11.3,9.8,6.9,5.1,5.7,5.0,5.6,3.6,3.3,-17.7,15.8,10.8,7.3,2.9,4.4,5.5];
+const DEBT=[10.2,10.5,10.5,10.5,11.3,11.9,13.1,14.5,16.2,18.23,20.22,21.60,23.37,25.69,31.02,36.96,40.49,44.27,47.03,53.74,59.35,62.76];
+const DEST=9; // primeros 9 estimados
+const DPIB=[61.7,56.9,49.4,41.6,41.6,40.5,37.8,36.0,35.6,37,37,37,38,38,44,65,60,58,56,62,null,61];
+const TAX={2010:15.0,2013:16.3,2023:11.9,2024:11.3};
+function svgFrame(svg,H){ if(!svg||!svg.closest('.view.on'))return null; svg.innerHTML=''; svg.setAttribute('viewBox',`0 0 340 ${H}`); return svg; }
+function drawGrowth(){
+  const svg=svgFrame($('#chGrowth'),230); if(!svg)return;
+  const L=26,R=334,T=14,B=196,min=-20,max=20,y=v=>T+(max-v)/(max-min)*(B-T),n=GROW.length,bw=(R-L)/n;
+  [-20,-10,0,10,20].forEach(v=>{svg.appendChild(el('line',{x1:L,x2:R,y1:y(v),y2:y(v),stroke:css('--line'),'stroke-width':v===0?1.2:.6}));svg.appendChild(el('text',{x:L-4,y:y(v)+3,'text-anchor':'end','font-size':8.5,fill:css('--mut')},v))});
+  GROW.forEach((g,i)=>{const x=L+i*bw+1.5,y0=y(0),yv=y(g),c=g<0?css('--bad'):(YRS[i]<=2013?css('--ok'):YRS[i]>=2022?css('--sea'):css('--gold'));
+    const r=el('rect',{x,y:y0,width:bw-3,height:0,rx:2,fill:c,opacity:YRS[i]===2026?.6:1});svg.appendChild(r);
+    requestAnimationFrame(()=>{r.style.transition='all .8s';r.setAttribute('y',Math.min(y0,yv));r.setAttribute('height',Math.abs(yv-y0))});
+    if(i%1===0&&(Math.abs(g)>=10||i===n-1||YRS[i]===2009||YRS[i]===2024))svg.appendChild(el('text',{x:x+(bw-3)/2,y:g<0?yv+10:yv-3,'text-anchor':'middle','font-size':8,'font-weight':600,'font-family':'JetBrains Mono, monospace'},g.toFixed(1)));
+    if(YRS[i]%3===2||i===n-1)svg.appendChild(el('text',{x:x+(bw-3)/2,y:B+12,'text-anchor':'middle','font-size':8.5,fill:css('--mut')},(YRS[i]===2026?"26*":"'"+String(YRS[i]).slice(2))));
+  });
+  svg.appendChild(el('text',{x:L+2,y:B+26,'font-size':8.5,fill:css('--ok')},'■ auge 2005–13'));
+  svg.appendChild(el('text',{x:L+82,y:B+26,'font-size':8.5,fill:css('--gold')},'■ 2014–21'));
+  svg.appendChild(el('text',{x:L+140,y:B+26,'font-size':8.5,fill:css('--sea')},'■ 2022–26'));
+  svg.appendChild(el('text',{x:L+198,y:B+26,'font-size':8.5,fill:css('--bad')},'■ caída'));
+}
+function drawCombo(){
+  const svg=svgFrame($('#chCombo'),250); if(!svg)return;
+  const L=26,R=314,T=16,B=214,n=YRS.length,bw=(R-L)/n,yD=v=>B-(v/70)*(B-T),yI=v=>B-(v/350)*(B-T);
+  [0,20,40,60].forEach(v=>{svg.appendChild(el('line',{x1:L,x2:R,y1:yD(v),y2:yD(v),stroke:css('--line'),'stroke-width':.6}));svg.appendChild(el('text',{x:L-4,y:yD(v)+3,'text-anchor':'end','font-size':8.5,fill:css('--bad')},v))});
+  [0,100,200,300].forEach(v=>svg.appendChild(el('text',{x:R+4,y:yI(v)+3,'font-size':8.5,fill:css('--ok')},v)));
+  DEBT.forEach((d,i)=>{const x=L+i*bw+1.5,r=el('rect',{x,y:B,width:bw-3,height:0,rx:2,fill:css('--bad'),opacity:i<DEST?.38:.9});svg.appendChild(r);
+    requestAnimationFrame(()=>{r.style.transition='all .9s';r.setAttribute('y',yD(d));r.setAttribute('height',B-yD(d))});
+    if(YRS[i]%3===2||i===n-1)svg.appendChild(el('text',{x:x+(bw-3)/2,y:B+12,'text-anchor':'middle','font-size':8.5,fill:css('--mut')},(YRS[i]===2026?"oct26":"'"+String(YRS[i]).slice(2))));});
+  let idx=100,pts=[];GROW.slice(0,21).forEach((g,i)=>{idx*=1+g/100;pts.push([L+i*bw+bw/2,yI(idx)])});
+  const path=el('path',{d:'M'+pts.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' L'),fill:'none',stroke:css('--ok'),'stroke-width':3,'stroke-linejoin':'round'});svg.appendChild(path);
+  const len=path.getTotalLength?path.getTotalLength():800;path.style.strokeDasharray=len;path.style.strokeDashoffset=len;requestAnimationFrame(()=>{path.style.transition='stroke-dashoffset 1.6s ease';path.style.strokeDashoffset=0});
+  const last=pts[pts.length-1];svg.appendChild(el('circle',{cx:last[0],cy:last[1],r:3.5,fill:css('--ok')}));
+  svg.appendChild(el('text',{x:last[0]-4,y:last[1]-7,'text-anchor':'end','font-size':9,'font-weight':700,fill:css('--ok')},'PIB ×3.2'));
+  svg.appendChild(el('text',{x:R-2,y:yD(62.76)-5,'text-anchor':'end','font-size':9,'font-weight':700,fill:css('--bad')},'62.8'));
+  const x13=L+8*bw+bw/2;svg.appendChild(el('line',{x1:x13,x2:x13,y1:T,y2:B,stroke:css('--mut'),'stroke-dasharray':'3 3','stroke-width':1}));
+  svg.appendChild(el('text',{x:x13+3,y:T+8,'font-size':8.5,fill:css('--mut')},'2013: quiebre'));
+}
+function drawRatio(){
+  const svg=svgFrame($('#chRatio'),230); if(!svg)return;
+  const L=26,R=330,T=14,B=196,n=YRS.length,sx=i=>L+i*(R-L)/(n-1),y=v=>B-(v/70)*(B-T);
+  [0,20,40,60].forEach(v=>{svg.appendChild(el('line',{x1:L,x2:R,y1:y(v),y2:y(v),stroke:css('--line'),'stroke-width':.6}));svg.appendChild(el('text',{x:L-4,y:y(v)+3,'text-anchor':'end','font-size':8.5,fill:css('--mut')},v+'%'))});
+  let d='',started=false;DPIB.forEach((v,i)=>{if(v==null)return;d+=(started?' L':'M')+sx(i).toFixed(1)+','+y(v).toFixed(1);started=true});
+  svg.appendChild(el('path',{d,fill:'none',stroke:css('--bad'),'stroke-width':3,'stroke-linejoin':'round'}));
+  DPIB.forEach((v,i)=>{if(v!=null&&[0,8,15,19,21].includes(i)){svg.appendChild(el('circle',{cx:sx(i),cy:y(v),r:3,fill:css('--bad')}));svg.appendChild(el('text',{x:sx(i),y:y(v)-6,'text-anchor':'middle','font-size':8.5,'font-weight':700,fill:css('--bad')},v+'%'))}});
+  let td='';Object.entries(TAX).forEach(([yr,v],k)=>{const i=yr-2005;td+=(k?' L':'M')+sx(i).toFixed(1)+','+y(v).toFixed(1);});
+  svg.appendChild(el('path',{d:td,fill:'none',stroke:css('--gold'),'stroke-width':2.5,'stroke-dasharray':'5 3'}));
+  Object.entries(TAX).forEach(([yr,v])=>{const i=yr-2005;svg.appendChild(el('circle',{cx:sx(i),cy:y(v),r:3,fill:css('--gold')}));svg.appendChild(el('text',{x:sx(i)+(yr==2023?-6:yr==2024?6:0),y:y(v)+13,'text-anchor':yr==2023?'end':yr==2024?'start':'middle','font-size':8.5,'font-weight':700,fill:'#a8771c'},v+'%'))});
+  YRS.forEach((yr,i)=>{if(yr%3===2||i===n-1)svg.appendChild(el('text',{x:sx(i),y:B+13,'text-anchor':'middle','font-size':8.5,fill:css('--mut')},"'"+String(yr).slice(2)))});
+}
+
 function drawAll(){
+  drawGrowth();drawCombo();drawRatio();
   const sea=css('--sea'),bad=css('--bad'),gold=css('--gold'),ok=css('--ok'),terra=css('--terra'),mut=css('--mut');
   hbars($('#chTax'),[
     {l:'Panamá',v:11.3,c:bad,b:1},{l:'Guatemala',v:14.3,c:mut},{l:'Promedio ALC',v:21.7,c:gold},{l:'Costa Rica',v:24.8,c:sea},{l:'Uruguay',v:27.3,c:sea},{l:'Promedio OCDE',v:34.1,c:ok}
