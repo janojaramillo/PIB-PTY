@@ -108,6 +108,7 @@ table.rev{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:8px}
 table.rev td,table.rev th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right}
 table.rev td:first-child,table.rev th:first-child{text-align:left}
 table.rev tr:last-child td{font-weight:700;border-bottom:none}
+#f-esc tr:last-child td{font-weight:400}
 .calls li{margin:4px 0}
 ul.rules{padding-left:18px;margin:6px 0}
 ul.rules li{margin:6px 0;font-size:.93rem}
@@ -126,7 +127,7 @@ ul.rules li{margin:6px 0;font-size:.93rem}
 .btn.red{background:#f7dcd9;color:var(--crit)}
 /* ---------- NAV ---------- */
 nav{position:fixed;left:0;right:0;bottom:0;background:rgba(15,22,48,.97);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;justify-content:space-around;padding:6px 4px calc(6px + var(--safe-b));z-index:20;border-top:1px solid rgba(243,213,143,.2)}
-nav button{background:none;border:none;color:#aab0c8;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.66rem;padding:4px 2px;min-width:52px;cursor:pointer}
+nav button{background:none;border:none;color:#aab0c8;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.62rem;padding:4px 1px;min-width:46px;cursor:pointer}
 nav button svg{width:22px;height:22px}
 nav button.on{color:var(--gold2)}
 section.view{display:none}
@@ -239,8 +240,7 @@ section.view.on{display:block;animation:fade .25s ease}
         <span>Mesas Galería ($25) · atrás</span><input type="number" min="0" max="80" id="c25">
         <span>Puestos por mesa</span><input type="number" min="6" max="14" id="cseat">
       </div>
-      <table class="rev" id="rev"></table>
-      <p class="small" style="margin:6px 0 0">Ingreso bruto si todo se vende; no descuenta la cena (~$13.75 por plato con 10%) ni los demás costos.</p>
+      <p class="small" style="margin:8px 0 0">Ingresos, costos y utilidad: pantalla <b>Finanzas</b>.</p>
     </div>
     <div class="card">
       <h3>Llamado al buffet</h3>
@@ -251,13 +251,14 @@ section.view.on{display:block;animation:fade .25s ease}
       <h3>Reglas de distribución</h3>
       <ul class="rules">
         <li><b>Medidas:</b> 30.50 m de ancho por 19.25 m de fondo, con la tarima en arco de 12 m. El frente del arco queda a 17.1 m de la pared del fondo.</li>
-        <li><b>55 mesas para 11</b> (605 personas), con mesas de 1.52 m a 2.8 m entre centros. Es el montaje apretado que confirmó el hotel. Entre los respaldares de las sillas quedan apenas unos centímetros.</li>
-        <li><b>Palco adelante:</b> las tres primeras filas completas y el centro de la cuarta, 15 mesas a cada lado del pasillo. La mesa de honor es la del centro, junto al pasillo y frente a la tarima.</li>
-        <li><b>Platea, 8 mesas (4 y 4)</b>, detrás del Palco. <b>Galería, 17 mesas</b>, al fondo. Queda un puesto libre al fondo que sirve para la caja del vino.</li>
-        <li><b>Los buffets van fuera del salón</b>, en el vestíbulo o junto a las puertas laterales: adentro no caben con 55 mesas. Para 605 personas, tres buffets servidos por los dos lados.</li>
-        <li><b>Pasillo central de 1.3 m</b> desde la consola hasta la mesa de honor. Las puertas laterales se mantienen despejadas, porque son también la salida de emergencia.</li>
+        <li><b>37 mesas de 11 = 407 personas:</b> 20 de Palco, 6 de Platea y 11 de Galería. Mesas de 1.52 m a 3.3 m entre centros, con unos 70 cm entre los respaldares para que pasen meseros y personas.</li>
+        <li><b>Mesa 1, de honor:</b> al centro, frente a la tarima, donde termina el pasillo central. Cuenta como una de las 20 de Palco.</li>
+        <li><b>Palco adelante:</b> la mesa de honor y las tres primeras filas. <b>Platea (6)</b> detrás del Palco. <b>Galería (11)</b> en las dos filas del fondo.</li>
+        <li><b>Dos buffets dentro del salón</b>, en las esquinas del fondo cerca de las puertas, servidos por los dos lados. Con unas 400 personas bastan dos.</li>
+        <li><b>Consola de sonido</b> al centro de la pared del fondo, con vista directa a la tarima.</li>
         <li><b>Frente a la tarima</b> queda 1.2 m libre para el elenco. Las escaleras laterales y los camerinos son solo para los artistas.</li>
-        <li><b>Confirma con el hotel</b> el diámetro de sus mesas y dónde montan los buffets. Si sus mesas son de 1.83 m, no caben 55.</li>
+        <li><b>Puertas laterales despejadas:</b> son la entrada y también la salida de emergencia.</li>
+        <li><b>Confirma con el hotel</b> el diámetro de sus mesas. Si son de 1.83 m, este mismo plano funciona, pero queda más justo.</li>
       </ul>
     </div>
     <button class="btn red" id="resetmap">Reiniciar estado de mesas</button>
@@ -308,6 +309,68 @@ section.view.on{display:block;animation:fade .25s ease}
   </div>
 </section>
 
+<!-- ================= FINANZAS ================= -->
+<section class="view" id="v-fin">
+  <div class="wrap">
+    <h2>Finanzas de la gala</h2>
+    <p class="sub">Ingresos, egresos, gastos y utilidad. Cambia cualquier cifra y todo se recalcula. Las mesas salen de la pantalla Mesas.</p>
+    <div class="kpis">
+      <div class="kpi"><b id="f-ing">$0</b><span>Ingresos</span></div>
+      <div class="kpi crit"><b id="f-cos">$0</b><span>Egresos + gastos</span></div>
+      <div class="kpi"><b id="f-ut">$0</b><span>Utilidad</span></div>
+    </div>
+    <div class="card">
+      <h3>Ingresos</h3>
+      <div class="cfg">
+        <span>Patrocinadores (mesa completa)</span><input type="number" data-f="nPatro">
+        <span>Aporte por patrocinador</span><input type="number" step="50" data-f="pPatro">
+        <span>Benefactores (media mesa)</span><input type="number" data-f="nBenef">
+        <span>Aporte por benefactor</span><input type="number" step="10" data-f="pBenef">
+        <span>Puestos por benefactor</span><input type="number" step="0.5" data-f="sBenef">
+        <span>Puestos sueltos de Palco, precio</span><input type="number" data-f="pSuelto">
+        <span>Precio por puesto de Platea</span><input type="number" data-f="pPlatea">
+        <span>Precio por puesto de Galería</span><input type="number" data-f="pGal">
+        <span>Otros aportes o donaciones</span><input type="number" step="50" data-f="extra">
+      </div>
+      <table class="rev" id="f-ingt"></table>
+    </div>
+    <div class="card">
+      <h3>Egresos (costos del evento)</h3>
+      <div class="cfg">
+        <span>Plato por persona (con 10%)</span><input type="number" step="0.25" data-f="plato">
+        <span>Personas a las que se les cobra el plato</span><input type="number" data-f="pax">
+        <span>Elenco A Tutta Voce</span><input type="number" data-f="elenco">
+        <span>Sonido y pantalla</span><input type="number" data-f="sonido">
+        <span>Violinista</span><input type="number" data-f="violin">
+      </div>
+      <table class="rev" id="f-egt"></table>
+    </div>
+    <div class="card">
+      <h3>Gastos (operativos)</h3>
+      <p class="small" style="margin-top:0">Lo que no es del hotel ni de los artistas. Escribe lo que ya pagaste o vas a pagar.</p>
+      <div class="cfg">
+        <span>Viáticos de Monseñor Ochogavía</span><input type="number" data-f="viaticos">
+        <span>Impresión (boletos, números de mesa, programas)</span><input type="number" data-f="impresion">
+        <span>Decoración navideña</span><input type="number" data-f="deco">
+        <span>Transporte y comida del elenco</span><input type="number" data-f="transp">
+        <span>Imprevistos</span><input type="number" data-f="imprev">
+      </div>
+      <table class="rev" id="f-gat"></table>
+    </div>
+    <div class="card">
+      <h3>Resultado</h3>
+      <table class="rev" id="f-res"></table>
+      <div id="f-note" class="small" style="margin-top:8px"></div>
+    </div>
+    <div class="card">
+      <h3>Escenarios del Palco</h3>
+      <p class="small" style="margin-top:0">Según cuántos benefactores terminen pagando. Los puestos del Palco que sobran se venden sueltos a $25.</p>
+      <table class="rev" id="f-esc" style="font-weight:400"></table>
+    </div>
+    <button class="btn alt" id="share-fin">Compartir resumen</button>
+  </div>
+</section>
+
 <!-- ================= PLAN B ================= -->
 <section class="view" id="v-planb">
   <div class="wrap">
@@ -323,6 +386,7 @@ section.view.on{display:block;animation:fade .25s ease}
   <button data-v="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 12l3 3 5-6"/></svg>Checklist</button>
   <button data-v="mesas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="4" rx="1"/><circle cx="7" cy="13" r="2.5"/><circle cx="17" cy="13" r="2.5"/><circle cx="7" cy="19.5" r="2"/><circle cx="17" cy="19.5" r="2"/></svg>Mesas</button>
   <button data-v="proto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M7 8h10"/></svg>Protocolo</button>
+  <button data-v="fin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Finanzas</button>
   <button data-v="planb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5v.5"/></svg>Plan B</button>
 </nav>
 
@@ -330,8 +394,8 @@ section.view.on{display:block;animation:fade .25s ease}
 "use strict";
 /* ---------------- storage ---------------- */
 const KEY="gala-mcc-2026-v1";
-let S={checks:{},tables:{},cfg:{c50:30,c35:8,c25:17,cseat:11,cshow:0},roles:{},cfgv:4};
-try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);S=Object.assign(S,o);S.cfg=Object.assign({c50:30,c35:8,c25:17,cseat:11,cshow:0},o.cfg||{});if(o.cfgv!==4){S.cfg={c50:30,c35:8,c25:17,cseat:11,cshow:0};S.cfgv=4;S.tables={};}}}catch(e){}
+let S={checks:{},tables:{},cfg:{c50:20,c35:6,c25:11,cseat:11},roles:{},cfgv:5};
+try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);S=Object.assign(S,o);S.cfg=Object.assign({c50:20,c35:6,c25:11,cseat:11},o.cfg||{});if(o.cfgv!==5){S.cfg={c50:20,c35:6,c25:11,cseat:11};S.cfgv=5;S.tables={};}}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -560,14 +624,14 @@ const CF=["c50","c35","c25","cseat"];
 CF.forEach(k=>{const el=$("#"+k);el.value=S.cfg[k];el.oninput=()=>{let v=parseInt(el.value,10);if(isNaN(v))return;S.cfg[k]=Math.max(0,v);save();upd();};});
 /* ---- Salón Peninsular, Gran Hotel Azuero: plano a escala (1 m = 10 unidades) ---- */
 const ROOM={W:30.5,D:19.25,CX:15.25};
-// Puestos de adelante hacia atrás y del centro a los lados, en pares simétricos
-const RANK=[[6.3, 16.5], [24.2, 16.5], [3.5, 16.5], [27.0, 16.5], [13.3, 14.1], [17.2, 14.1], [10.5, 14.1], [20.0, 14.1], [7.7, 14.1], [22.8, 14.1], [4.9, 14.1], [25.6, 14.1], [2.1, 14.1], [28.4, 14.1], [11.9, 11.7], [18.6, 11.7], [9.1, 11.7], [21.4, 11.7], [6.3, 11.7], [24.2, 11.7], [3.5, 11.7], [27.0, 11.7], [13.3, 9.3], [17.2, 9.3], [10.5, 9.3], [20.0, 9.3], [7.7, 9.3], [22.8, 9.3], [4.9, 9.3], [25.6, 9.3], [2.1, 9.3], [28.4, 9.3], [11.9, 6.9], [18.6, 6.9], [9.1, 6.9], [21.4, 6.9], [6.3, 6.9], [24.2, 6.9], [3.5, 6.9], [27.0, 6.9], [13.3, 4.5], [17.2, 4.5], [10.5, 4.5], [20.0, 4.5], [7.7, 4.5], [22.8, 4.5], [4.9, 4.5], [25.6, 4.5], [11.9, 2.1], [18.6, 2.1], [9.1, 2.1], [21.4, 2.1], [6.3, 2.1], [24.2, 2.1], [3.5, 2.1], [27.0, 2.1]];
+// Primero la mesa de honor; luego de adelante hacia atrás y del centro a los lados, en pares simétricos
+const RANK=[[15.25, 14.6], [6.65, 16.7], [23.85, 16.7], [3.35, 16.7], [27.15, 16.7], [11.6, 13.8], [18.9, 13.8], [8.3, 13.8], [22.2, 13.8], [5.0, 13.8], [25.5, 13.8], [13.25, 10.9], [17.25, 10.9], [9.95, 10.9], [20.55, 10.9], [6.65, 10.9], [23.85, 10.9], [3.35, 10.9], [27.15, 10.9], [11.6, 8.0], [18.9, 8.0], [8.3, 8.0], [22.2, 8.0], [5.0, 8.0], [25.5, 8.0], [13.25, 5.1], [17.25, 5.1], [9.95, 5.1], [20.55, 5.1], [6.65, 5.1], [23.85, 5.1], [3.35, 5.1], [27.15, 5.1], [11.6, 2.2], [18.9, 2.2], [8.3, 2.2], [22.2, 2.2]];
 function totalTables(){return (+S.cfg.c50)+(+S.cfg.c35)+(+S.cfg.c25);}
 function placed(){return Math.min(totalTables(),RANK.length);}
 function layout(){
   const n=placed(), c50=+S.cfg.c50, c35=+S.cfg.c35;
-  const arr=RANK.slice(0,n).map((p,i)=>({x:p[0],y:p[1],z:i<c50?0:(i<c50+c35?1:2)}));
-  arr.sort((a,b)=>a.z-b.z||b.y-a.y||a.x-b.x);
+  const arr=RANK.slice(0,n).map((p,i)=>({x:p[0],y:p[1],h:i===0,z:i<c50?0:(i<c50+c35?1:2)}));
+  arr.sort((a,b)=>(b.h-a.h)||a.z-b.z||b.y-a.y||a.x-b.x);
   arr.forEach((t,i)=>t.n=i+1);
   return arr;
 }
@@ -580,8 +644,13 @@ function renderMap(){
   g+=`<rect x="${ox-3}" y="${Y(2.6)}" width="6" height="${5*k}" fill="#2f7d4f"/><rect x="${ox+Wp-3}" y="${Y(2.6)}" width="6" height="${5*k}" fill="#2f7d4f"/>`;
   g+=`<text x="${ox-6}" y="${Y(5.1)}" font-size="6.5" fill="#2f7d4f" font-weight="700" text-anchor="middle" transform="rotate(-90 ${ox-6} ${Y(5.1)})">PUERTA</text><text x="${ox+Wp+8}" y="${Y(5.1)}" font-size="6.5" fill="#2f7d4f" font-weight="700" text-anchor="middle" transform="rotate(90 ${ox+Wp+8} ${Y(5.1)})">PUERTA</text>`;
   g+=`<rect x="${X(14.4)}" y="${Y(0.1)}" width="${1.7*k}" height="${1.0*k}" rx="2" fill="#0f1630"/><text x="${X(ROOM.CX)}" y="${Y(0.8)}" font-size="5" fill="#f3d58f" text-anchor="middle">CONSOLA</text>`;
-  g+=`<rect x="${X(ROOM.CX-0.65)}" y="${Y(1.2)}" width="${1.3*k}" height="${(14.6-1.2)*k}" fill="rgba(226,184,92,.13)"/>`;
-  g+=`<text x="${X(ROOM.CX)}" y="${Y(8)}" font-size="6.5" fill="#9a8a68" text-anchor="middle" transform="rotate(-90 ${X(ROOM.CX)} ${Y(8)})">pasillo central 1.3 m</text>`;
+  g+=`<rect x="${X(ROOM.CX-0.65)}" y="${Y(1.2)}" width="${1.3*k}" height="${(13.3-1.2)*k}" fill="rgba(226,184,92,.13)"/>`;
+  g+=`<text x="${X(ROOM.CX)}" y="${Y(8)}" font-size="6.5" fill="#9a8a68" text-anchor="middle" transform="rotate(-90 ${X(ROOM.CX)} ${Y(8)})">pasillo central 1.4 m</text>`;
+  [[2.2,6.0],[24.5,28.3]].forEach(([a,b],i)=>{
+    g+=`<rect x="${X(a)}" y="${Y(0.2)}" width="${(b-a)*k}" height="${2.6*k}" rx="4" fill="rgba(226,184,92,.18)" stroke="#c99a3c" stroke-dasharray="3 2"/>`;
+    g+=`<rect x="${X((a+b)/2-1.2)}" y="${Y(1.55)}" width="${2.4*k}" height="${0.75*k}" fill="#e2b85c"/>`;
+    g+=`<text x="${X((a+b)/2)}" y="${Y(1.05)}" font-size="5.5" text-anchor="middle" fill="#7a5a12" font-weight="700">BUFFET ${i?"B":"A"} · 2 lados</text>`;
+  });
   const sx0=ROOM.CX-6.02,sx1=ROOM.CX+6.02;
   g+=`<path d="M${X(sx0)} ${Y(ROOM.D)} Q ${X(ROOM.CX)} ${Y(ROOM.D-4.3)} ${X(sx1)} ${Y(ROOM.D)} Z" fill="#0f1630"/>`;
   g+=`<text x="${X(ROOM.CX)}" y="${Y(18.7)}" font-size="8" fill="#f3d58f" text-anchor="middle" font-family="Georgia" font-weight="700">TARIMA · 12 m</text>`;
@@ -593,21 +662,17 @@ function renderMap(){
   const L=layout(); const cols=["var(--z50)","var(--z35)","var(--z25)"];
   const used=new Set(L.map(t=>t.x+","+t.y));
   RANK.forEach(p=>{ if(!used.has(p[0]+","+p[1])) g+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="7.6" fill="none" stroke="#c8b998" stroke-dasharray="2 2"/>`; });
-  L.forEach(t=>{ g+=tableSVG(X(t.x),Y(t.y),t.n,cols[t.z],S.tables[t.n]||0,7.6,12.4); });
-  const hp=RANK.filter(p=>Math.abs(p[0]-ROOM.CX)<2.5).sort((a,b)=>b[1]-a[1])[0]; const h=hp&&L.find(t=>t.x===hp[0]&&t.y===hp[1]); if(h) g+=`<text x="${X(h.x)}" y="${Y(h.y)+20}" font-size="5.5" text-anchor="middle" fill="#6b1a2e" font-weight="700">honor</text>`;
-  g+=`<text x="${X(ROOM.CX)}" y="${Y(ROOM.D+6.3)}" font-size="7" text-anchor="middle" fill="#6d6457">Escala aproximada · mesas de 1.52 m para 11 · 2.8 m entre centros · buffets fuera del salón</text>`;
+  L.forEach(t=>{ g+=tableSVG(X(t.x),Y(t.y),t.n,cols[t.z],S.tables[t.n]||0,7.6,13); });
+  const h=L.find(t=>t.h); if(h) g+=`<text x="${X(h.x)}" y="${Y(h.y)+22}" font-size="6" text-anchor="middle" fill="#6b1a2e" font-weight="700">honor · Monseñor</text>`;
+  g+=`<text x="${X(ROOM.CX)}" y="${Y(ROOM.D+6.3)}" font-size="7" text-anchor="middle" fill="#6d6457">Escala aproximada · mesas de 1.52 m para 11 · 3.3 m entre centros · 2 buffets dentro del salón</text>`;
   const svg=$("#map"); svg.setAttribute("viewBox",`0 0 ${Wp+2*ox} ${Dp+oy+70}`); svg.innerHTML=g;
   const want=totalTables(), over=want-RANK.length, seat=+S.cfg.cseat;
   $("#capwarn").innerHTML= over>0
     ? `<b style="color:var(--crit)">Pediste ${want} mesas y en este plano caben ${RANK.length}.</b> Quedan fuera ${over}.`
-    : `<b>${want} mesas · ${want*seat} personas.</b> Palco ${+S.cfg.c50}, Platea ${+S.cfg.c35}, Galería ${+S.cfg.c25}. Las zonas van de adelante hacia atrás y del centro a los lados, siempre la mitad a cada lado del pasillo. La mesa de honor es la del centro, al frente del pasillo.`;
-  const z=[["Palco",+S.cfg.c50,50],["Platea",+S.cfg.c35,35],["Galería",+S.cfg.c25,25]];
-  let rh=`<tr><th>Zona</th><th>Mesas</th><th>Puestos</th><th>Ingreso</th></tr>`; let tp=0,ti=0,tm=0;
-  z.forEach(([nm,m,p])=>{const ps=m*seat;tp+=ps;tm+=m;ti+=ps*p;rh+=`<tr><td>${nm} ($${p})</td><td>${m}</td><td>${ps}</td><td>$${(ps*p).toLocaleString("es-PA")}</td></tr>`;});
-  rh+=`<tr><td>Total</td><td>${tm}</td><td>${tp}</td><td>$${ti.toLocaleString("es-PA")}</td></tr>`;
-  $("#rev").innerHTML=rh;
+    : `<b>${want} mesas · ${want*seat} personas.</b> Palco ${+S.cfg.c50}, Platea ${+S.cfg.c35}, Galería ${+S.cfg.c25}. La mesa 1 es la de honor. Las zonas van de adelante hacia atrás y del centro a los lados, mitad a cada lado del pasillo. La mesa de honor es la del centro, al frente del pasillo.`;
+
   const tot=L.length, per=Math.max(6,Math.ceil(tot/6)), gap=7; let cl="", start=toMin("19:00"), b=0;
-  cl+=`<li><b>6:45 p. m.</b> · Buffet abierto: se sirven libremente los que ya llegaron. Mesa de honor: se le sirve en la mesa.</li>`;
+  cl+=`<li><b>6:45 p. m.</b> · Buffet abierto: se sirven libremente los que ya llegaron. Mesa 1 (honor): se le sirve en la mesa.</li>`;
   for(let i=1;i<=tot;i+=per){const j=Math.min(tot,i+per-1);cl+=`<li><b>${fmt(start+b*gap)}</b> · Mesas ${i} a ${j}</li>`;b++;}
   const last=start+(b-1)*gap;
   cl+=`<li class="small">Último llamado a las ${fmt(last)}: ${last>toMin("19:35")?'<b style="color:var(--crit)">va muy justo para cerrar a las 7:45.</b>':"queda margen para cerrar a las 7:45."} Con más de 450 personas, usa tres buffets servidos por los dos lados.</li>`;
@@ -653,8 +718,59 @@ $("#share-check").onclick=()=>{
   requestAnimationFrame(f);
 })();
 
+
+/* ---------------- finanzas ---------------- */
+const FIN0={nPatro:7,pPatro:500,nBenef:22,pBenef:250,sBenef:5.5,pSuelto:25,pPlatea:35,pGal:25,extra:0,plato:13.75,pax:null,elenco:2100,sonido:1840,violin:60,viaticos:300,impresion:0,deco:0,transp:0,imprev:0};
+S.fin=Object.assign({},FIN0,S.fin||{});
+S.fin=S.finv===2?S.fin:Object.assign({},FIN0,{viaticos:(S.fin&&S.fin.viaticos)||300});S.finv=2;
+const usd=v=>(v<0?"−$":"$")+Math.abs(v).toLocaleString("es-PA",{minimumFractionDigits:2,maximumFractionDigits:2});
+const usd0=v=>(v<0?"−$":"$")+Math.round(Math.abs(v)).toLocaleString("es-PA");
+document.querySelectorAll("#v-fin input[data-f]").forEach(el=>{
+  el.oninput=()=>{const v=parseFloat(el.value);S.fin[el.dataset.f]=isNaN(v)?(el.dataset.f==="pax"?null:0):v;save();renderFin();};
+});
+function finCalc(){
+  const F=S.fin, seat=+S.cfg.cseat, mP=+S.cfg.c50, mPl=+S.cfg.c35, mG=+S.cfg.c25;
+  const puestos=(mP+mPl+mG)*seat, pax=(F.pax==null?puestos:F.pax);
+  const sP=mP*seat, sPat=F.nPatro*seat, sBen=F.nBenef*F.sBenef, sSu=Math.max(0,Math.floor(sP-sPat-sBen));
+  const iPat=F.nPatro*F.pPatro, iBen=F.nBenef*F.pBenef, iSu=sSu*F.pSuelto, iP=iPat+iBen+iSu, iPl=mPl*seat*F.pPlatea, iG=mG*seat*F.pGal, ing=iP+iPl+iG+(+F.extra);
+  const cena=pax*F.plato, eg=cena+(+F.elenco)+(+F.sonido)+(+F.violin);
+  const ga=(+F.viaticos)+(+F.impresion)+(+F.deco)+(+F.transp)+(+F.imprev);
+  const ut=ing-eg-ga;
+  return {F,sP,sPat,sBen,sSu,iPat,iBen,iSu,seat,mP,mPl,mG,puestos,pax,iP,iPl,iG,ing,cena,eg,ga,ut};
+}
+function renderFin(){
+  const c=finCalc(), F=c.F;
+  document.querySelectorAll("#v-fin input[data-f]").forEach(el=>{ if(document.activeElement!==el){ const v=F[el.dataset.f]; el.value=(el.dataset.f==="pax"&&v==null)?c.puestos:v; }});
+  $("#f-ing").textContent=usd0(c.ing); $("#f-cos").textContent=usd0(c.eg+c.ga); $("#f-ut").textContent=usd0(c.ut);
+  $("#f-ut").style.color=c.ut>=0?"var(--ok)":"var(--crit)";
+  $("#f-ingt").innerHTML=`<tr><th>Zona</th><th>Mesas</th><th>Puestos</th><th>Monto</th></tr>
+   <tr><td>Palco · ${F.nPatro} patrocinadores × $${F.pPatro}</td><td></td><td>${c.sPat}</td><td>${usd0(c.iPat)}</td></tr>
+   <tr><td>Palco · ${F.nBenef} benefactores × $${F.pBenef}</td><td></td><td>${Math.round(c.sBen)}</td><td>${usd0(c.iBen)}</td></tr>
+   <tr><td>Palco · puestos sueltos × $${F.pSuelto}</td><td></td><td>${c.sSu}</td><td>${usd0(c.iSu)}</td></tr>
+   <tr><td><b>Palco total</b></td><td>${c.mP}</td><td>${c.sP}</td><td><b>${usd0(c.iP)}</b></td></tr>
+   <tr><td>Platea ($${F.pPlatea})</td><td>${c.mPl}</td><td>${c.mPl*c.seat}</td><td>${usd0(c.iPl)}</td></tr>
+   <tr><td>Galería ($${F.pGal})</td><td>${c.mG}</td><td>${c.mG*c.seat}</td><td>${usd0(c.iG)}</td></tr>
+   ${+F.extra?`<tr><td>Aportes extra</td><td></td><td></td><td>${usd0(+F.extra)}</td></tr>`:""}
+   <tr><td>Total ingresos</td><td>${c.mP+c.mPl+c.mG}</td><td>${c.puestos}</td><td>${usd0(c.ing)}</td></tr>`;
+  if(c.sPat+c.sBen>c.sP) $("#f-ingt").innerHTML+=`<tr><td colspan="4" style="color:var(--crit);font-weight:400">Patrocinadores y benefactores ocupan ${Math.round(c.sPat+c.sBen)} puestos y el Palco tiene ${c.sP}. Sube las mesas de Palco en la pantalla Mesas.</td></tr>`;
+  $("#f-egt").innerHTML=`<tr><td>Cena: ${c.pax} × ${usd(F.plato)}</td><td>${usd(c.cena)}</td></tr>
+   <tr><td>Elenco</td><td>${usd(+F.elenco)}</td></tr><tr><td>Sonido y pantalla</td><td>${usd(+F.sonido)}</td></tr><tr><td>Violinista</td><td>${usd(+F.violin)}</td></tr>
+   <tr><td>Total egresos</td><td>${usd(c.eg)}</td></tr>`;
+  $("#f-gat").innerHTML=`<tr><td>Viáticos de Monseñor</td><td>${usd(+F.viaticos)}</td></tr><tr><td>Total gastos</td><td>${usd(c.ga)}</td></tr>`;
+  const marg=c.ing?c.ut/c.ing*100:0;
+  const avg=c.puestos?c.ing/c.puestos:0, fijo=(+F.elenco)+(+F.sonido)+(+F.violin)+c.ga, contrib=avg-F.plato;
+  const eq=contrib>0?Math.ceil(fijo/contrib):0;
+  $("#f-res").innerHTML=`<tr><td>Ingresos</td><td>${usd(c.ing)}</td></tr><tr><td>− Egresos</td><td>${usd(c.eg)}</td></tr><tr><td>− Gastos</td><td>${usd(c.ga)}</td></tr>
+   <tr><td>Utilidad neta</td><td style="color:${c.ut>=0?"var(--ok)":"var(--crit)"}">${usd(c.ut)}</td></tr>`;
+  $("#f-note").innerHTML=`Margen: <b>${marg.toFixed(1)}%</b> de lo que entra. Utilidad por puesto: <b>${usd(c.puestos?c.ut/c.puestos:0)}</b>. Ingreso promedio por puesto: ${usd(avg)}; cada persona deja ${usd(contrib)} después de pagar su plato. Punto de equilibrio: con <b>${eq} personas</b> (${Math.ceil(eq/c.seat)} mesas) al precio promedio ya se cubren el elenco, el sonido, el violinista y los gastos.`;
+  const base=c.ing-c.iP, cost=c.eg+c.ga;
+  const esc=[22,23,24].map(nb=>{const sb=nb*F.sBenef, su=Math.max(0,Math.floor(c.sP-c.sPat-sb)); return [`${F.nPatro} patrocinadores + ${nb} benefactores`, c.iPat+nb*F.pBenef+su*F.pSuelto];});
+  $("#f-esc").innerHTML=`<tr><th>Escenario</th><th>Palco</th><th>Utilidad</th></tr>`+esc.map(([n,v])=>`<tr><td>${n}</td><td>${usd0(v)}</td><td>${usd0(base+v-cost)}</td></tr>`).join("");
+}
+$("#share-fin").onclick=()=>{const c=finCalc();share(`Gala MCC 2026 · Finanzas\n\nIngresos: ${usd(c.ing)}\n  Palco ${c.mP} mesas: ${usd(c.iP)} (${c.F.nPatro} patrocinadores, ${c.F.nBenef} benefactores, ${c.sSu} sueltos)\n  Platea ${c.mPl} mesas: ${usd(c.iPl)}\n  Galería ${c.mG} mesas: ${usd(c.iG)}\nEgresos: ${usd(c.eg)}\n  Cena ${c.pax} × ${usd(c.F.plato)}: ${usd(c.cena)}\n  Elenco ${usd(+c.F.elenco)} · Sonido y pantalla ${usd(+c.F.sonido)} · Violinista ${usd(+c.F.violin)}\nGastos: ${usd(c.ga)} (incluye viáticos de Monseñor ${usd(+c.F.viaticos)})\n\nUTILIDAD: ${usd(c.ut)}`,"Finanzas Gala MCC");};
+
 /* ---------------- loop ---------------- */
-function upd(){renderCount();renderNow();renderTL();renderChecks();renderKPI();renderMap();}
+function upd(){renderCount();renderNow();renderTL();renderChecks();renderKPI();renderMap();renderFin();}
 renderPB();renderRoles();upd();
 setInterval(()=>{renderCount();renderNow();if(sim===null)renderTL();},30000);
 </script>
